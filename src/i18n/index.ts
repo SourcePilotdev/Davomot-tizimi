@@ -30,7 +30,9 @@ function lookup(dictionary: Dictionary, key: string): string | undefined {
 export function translate(language: Language, key: TranslationKey, params?: TranslateParams): string {
   const text = lookup(dictionaries[language], key) ?? lookup(en, key) ?? lookup(uz, key) ?? key
   if (!params) return text
-  return text.replace(/\{(\w+)\}/g, (match, name: string) => (name in params ? String(params[name]) : match))
+return text.replace(/\{(\w+)\}/g, (match, name: string) =>
+  Object.hasOwn(params, name) ? String(params[name]) : match
+)
 }
 
 /** Komponentlarda: `const t = useT(); t('nav.home')`. Til o'zgarganda komponent qayta chiziladi. */
